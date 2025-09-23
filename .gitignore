@@ -1,0 +1,31 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# PyInstaller
+/dist
+/build
+
+# PyCharm
+/.idea/
+
+# Jupyter Notebook
+/.ipynb_checkpoints
+
+# VSCode
+/.vscode/
+
+# Virtual environment
+.venv/
+
+# Temporary files
+/temp/
+
+# Other
+*.log
+*.tmp
+.env
