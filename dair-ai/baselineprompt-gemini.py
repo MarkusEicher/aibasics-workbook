@@ -28,7 +28,7 @@ def generate():
             types.Content(
                 role="user",
                 parts=[
-                    types.Part.from_text(text="Write a one-sentence bedtime story about a unicorn"),
+                    types.Part.from_text(text="The sky is"),
                 ],
             ),
         ]
@@ -60,7 +60,7 @@ def generate():
         print(json.dumps(response_dict, indent=4))
 
         # Write the full response to response_output.json
-        with open("response_output.json", "w") as f:
+        with open("response_output_gemini.json", "w") as f:
             json.dump(response_dict, f, indent=2)
 
 if __name__ == "__main__":

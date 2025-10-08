@@ -34,7 +34,7 @@ response = client.responses.create(
       "content": [
         {
           "type": "input_text",
-          "text": "Write a one-sentence bedtime story about a unicorn"
+          "text": "The sky is"
         }
       ]
     }
@@ -58,5 +58,5 @@ response = client.responses.create(
 # Beautified JSON output
 print(json.dumps(response.model_dump(), indent=4))
 
-with open("response_output.json", "w") as f:
+with open("response_output_openai.json", "w") as f:
     json.dump(response.model_dump(), f, indent=2)
