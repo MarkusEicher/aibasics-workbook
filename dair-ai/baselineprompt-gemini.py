@@ -22,13 +22,14 @@ def generate():
     set_model_settings(temperature=1, top_p=1)
     print_model_settings()
 
+    system_prompt_text = "Your answer is always in JSON format."
     with genai.Client(api_key=api_key) as client:
         model = "gemini-2.5-flash-lite"
         contents = [
             types.Content(
                 role="user",
                 parts=[
-                    types.Part.from_text(text="The sky is"),
+                    types.Part.from_text(text="Complete the sentence: 'The sky is' and output two different sentences."),
                 ],
             ),
         ]
@@ -37,7 +38,7 @@ def generate():
                 thinking_budget=0,
             ),
             system_instruction=[
-                types.Part.from_text(text="Your answer is always in JSON format"),
+                types.Part.from_text(text=system_prompt_text),
             ],
         )
 
@@ -55,6 +56,12 @@ def generate():
             response_dict = response.__dict__
         else:
             response_dict = str(response)
+
+        # Add the system prompt to the output
+        if isinstance(response_dict, dict):
+            response_dict["system_prompt"] = system_prompt_text
+        else:
+            response_dict = {"response": response_dict, "system_prompt": system_prompt_text}
 
         # Print the full response as beautified JSON
         print(json.dumps(response_dict, indent=4))
