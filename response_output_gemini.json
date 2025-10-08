@@ -4,12 +4,12 @@
       "content-type": "application/json; charset=UTF-8",
       "vary": "Origin, X-Origin, Referer",
       "content-encoding": "gzip",
-      "date": "Wed, 08 Oct 2025 21:36:16 GMT",
+      "date": "Wed, 08 Oct 2025 23:31:05 GMT",
       "server": "scaffolding on HTTPServer2",
       "x-xss-protection": "0",
       "x-frame-options": "SAMEORIGIN",
       "x-content-type-options": "nosniff",
-      "server-timing": "gfet4t7; dur=705",
+      "server-timing": "gfet4t7; dur=190",
       "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
       "transfer-encoding": "chunked"
     },
@@ -29,7 +29,7 @@
             "code_execution_result": null,
             "executable_code": null,
             "function_response": null,
-            "text": "```json\n{\n  \"sentences\": [\n    \"The sky is blue today, with fluffy white clouds drifting lazily by.\",\n    \"The sky is a canvas of fiery oranges and purples as the sun begins to set.\"\n  ]\n}\n```"
+            "text": "```json\n\"Negative\"\n```"
           }
         ],
         "role": "model"
@@ -49,26 +49,27 @@
   "create_time": null,
   "model_version": "gemini-2.5-flash-lite",
   "prompt_feedback": null,
-  "response_id": "UNnmaPGqPLqD7M8P-7up6AI",
+  "response_id": "OfTmaK3_CfOAkdUP_-SG-AE",
   "usage_metadata": {
     "cache_tokens_details": null,
     "cached_content_token_count": null,
-    "candidates_token_count": 56,
+    "candidates_token_count": 8,
     "candidates_tokens_details": null,
-    "prompt_token_count": 25,
+    "prompt_token_count": 64,
     "prompt_tokens_details": [
       {
         "modality": "TEXT",
-        "token_count": 25
+        "token_count": 64
       }
     ],
     "thoughts_token_count": null,
     "tool_use_prompt_token_count": null,
     "tool_use_prompt_tokens_details": null,
-    "total_token_count": 81,
+    "total_token_count": 72,
     "traffic_type": null
   },
   "automatic_function_calling_history": [],
   "parsed": null,
-  "system_prompt": "Your answer is always in JSON format."
+  "system_prompt": "Your answer is always in JSON format.",
+  "user_prompt": "Classify the sentiment of the following sentences as Positive or Negative:\nOutput only the final sentiment as a single word.\nThis is awesome! // Positive\nThis is bad! // Negative\nWow that movie was rad! // Positive\nWhat a horrible show! //"
 }

@@ -26,7 +26,14 @@ response = client.responses.create(
             "content": [
                 {
                     "type": "input_text",
-                    "text": "Complete the sentence: 'The sky is' and output two different sentences."
+                    "text": (
+                        "Classify the sentiment of the following sentences as Positive or Negative:\n"
+                        "Output only the final sentiment as a single word.\n"
+                        "This is awesome! // Positive\n"
+                        "This is bad! // Negative\n"
+                        "Wow that movie was rad! // Positive\n"
+                        "What a horrible show! //"
+                    )
                 }
             ]
         }
@@ -51,5 +58,26 @@ response = client.responses.create(
 # Beautified JSON output
 print(json.dumps(response.model_dump(), indent=2))
 
+# Get the prompts from our request
+user_prompt = (
+    "Classify the sentiment of the following sentences as Positive or Negative:\n"
+    "Output only the final sentiment as a single word.\n"
+    "This is awesome! // Positive\n"
+    "This is bad! // Negative\n"
+    "Wow that movie was rad! // Positive\n"
+    "What a horrible show! //"
+)
+system_prompt = "Your answer is always in JSON format."
+
+# Create modified output dictionary
+output_dict = response.model_dump()
+output_dict["prompt_info"] = {
+    "system_prompt": system_prompt,
+    "user_prompt": user_prompt
+}
+
+# Write to file with the additional information
 with open("response_output_openai_temp.json", "w") as f:
-    json.dump(response.model_dump(), f, indent=2)
+    json.dump(output_dict, f, indent=2)
+
+

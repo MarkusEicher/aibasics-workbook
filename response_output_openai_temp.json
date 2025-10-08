@@ -1,15 +1,15 @@
 {
-  "id": "resp_022860903ba220f10068e6da57fb148196b215696514a528c9",
-  "created_at": 1759959640.0,
+  "id": "resp_0a754aa66443e3500068e6f41eaba481958333d34fd47b6b0f",
+  "created_at": 1759966238.0,
   "error": null,
   "incomplete_details": null,
-  "instructions": "Your answer is always in JSON format..",
+  "instructions": "Your answer is always in JSON format.",
   "metadata": {},
   "model": "gpt-5-nano-2025-08-07",
   "object": "response",
   "output": [
     {
-      "id": "rs_022860903ba220f10068e6da587e1c819699f628d9551048bf",
+      "id": "rs_0a754aa66443e3500068e6f41f00988195ab07f3dbacef3e97",
       "summary": [],
       "type": "reasoning",
       "content": null,
@@ -17,11 +17,11 @@
       "status": null
     },
     {
-      "id": "msg_022860903ba220f10068e6da5bbbf881969a4281a86e6a278e",
+      "id": "msg_0a754aa66443e3500068e6f421cb808195a6cbb411b6be6420",
       "content": [
         {
           "annotations": [],
-          "text": "{\n  \"completions\": [\n    \"The sky is blue on a clear day.\",\n    \"The sky is a canvas of clouds and color at sunset.\"\n  ]\n}",
+          "text": "{\"sentiment\":\"Negative\"}",
           "type": "output_text",
           "logprobs": []
         }
@@ -60,19 +60,23 @@
   "top_logprobs": 0,
   "truncation": "disabled",
   "usage": {
-    "input_tokens": 33,
+    "input_tokens": 70,
     "input_tokens_details": {
       "cached_tokens": 0
     },
-    "output_tokens": 618,
+    "output_tokens": 460,
     "output_tokens_details": {
-      "reasoning_tokens": 576
+      "reasoning_tokens": 448
     },
-    "total_tokens": 651
+    "total_tokens": 530
   },
   "user": null,
   "billing": {
     "payer": "openai"
   },
-  "store": true
+  "store": true,
+  "prompt_info": {
+    "system_prompt": "Your answer is always in JSON format.",
+    "user_prompt": "Classify the sentiment of the following sentences as Positive or Negative:\nOutput only the final sentiment as a single word.\nThis is awesome! // Positive\nThis is bad! // Negative\nWow that movie was rad! // Positive\nWhat a horrible show! //"
+  }
 }

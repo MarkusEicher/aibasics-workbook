@@ -18,19 +18,28 @@ def generate():
     import json
 
     # Print model settings
-    print_model_settings()
+    # print_model_settings()
     set_model_settings(temperature=1, top_p=1)
-    print_model_settings()
+    # print_model_settings()
 
     system_prompt_text = "Your answer is always in JSON format."
     with genai.Client(api_key=api_key) as client:
         model = "gemini-2.5-flash-lite"
         contents = [
             types.Content(
-                role="user",
-                parts=[
-                    types.Part.from_text(text="Complete the sentence: 'The sky is' and output two different sentences."),
-                ],
+            role="user",
+            parts=[
+                types.Part.from_text(
+                text=(
+                    "Classify the sentiment of the following sentences as Positive or Negative:\n"
+                    "Output only the final sentiment as a single word.\n"
+                    "This is awesome! // Positive\n"
+                    "This is bad! // Negative\n"
+                    "Wow that movie was rad! // Positive\n"
+                    "What a horrible show! //"
+                ),
+                ),
+            ],
             ),
         ]
         generate_content_config = types.GenerateContentConfig(
@@ -57,14 +66,22 @@ def generate():
         else:
             response_dict = str(response)
 
-        # Add the system prompt to the output
+        # Get the user prompt
+        user_prompt_text = contents[0].parts[0].text
+
+        # Add both system and user prompts to the output
         if isinstance(response_dict, dict):
             response_dict["system_prompt"] = system_prompt_text
+            response_dict["user_prompt"] = user_prompt_text
         else:
-            response_dict = {"response": response_dict, "system_prompt": system_prompt_text}
+            response_dict = {
+                "response": response_dict,
+                "system_prompt": system_prompt_text,
+                "user_prompt": user_prompt_text
+            }
 
         # Print the full response as beautified JSON
-        print(json.dumps(response_dict, indent=4))
+        print(json.dumps(response_dict, indent=2))
 
         # Write the full response to response_output.json
         with open("response_output_gemini.json", "w") as f:
