@@ -1,8 +1,8 @@
-# pmpt_68e67aff3b208193bb352ac1826ff8730b07525a2343375c
 import json
+import os
 from openai import OpenAI
 from dotenv import load_dotenv
-import os
+from model_settings import print_openai_settings, set_openai_settings, get_openai_settings
 
 # Load the .env file
 load_dotenv()
@@ -12,6 +12,10 @@ api_key = os.getenv('OPENAI_API_KEY')
 
 # Initialize the OpenAI client with the API key
 client = OpenAI(api_key=api_key)
+
+print_openai_settings()
+set_openai_settings(model="gpt-5-nano")
+print_openai_settings()
 
 response = client.responses.create(
   model="gpt-5-nano",

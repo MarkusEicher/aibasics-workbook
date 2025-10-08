@@ -1,0 +1,78 @@
+{
+  "id": "resp_00c9baef1d6468d00068e6c3f9c62481908dd07d395bb8f6d3",
+  "created_at": 1759953924.0,
+  "error": null,
+  "incomplete_details": null,
+  "instructions": null,
+  "metadata": {},
+  "model": "gpt-5-nano-2025-08-07",
+  "object": "response",
+  "output": [
+    {
+      "id": "rs_00c9baef1d6468d00068e6c406ab4481908ad192a52e4ae49d",
+      "summary": [],
+      "type": "reasoning",
+      "content": null,
+      "encrypted_content": null,
+      "status": null
+    },
+    {
+      "id": "msg_00c9baef1d6468d00068e6c40874f481908fa423f82d838e13",
+      "content": [
+        {
+          "annotations": [],
+          "text": "{\n  \"story\": \"Under the silver glow of a sleepy moon, a gentle unicorn drifted through a quiet meadow, whispering lullabies to the stars until dreams wrapped the world in soft, golden light.\"\n}",
+          "type": "output_text",
+          "logprobs": []
+        }
+      ],
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "temperature": 1.0,
+  "tool_choice": "auto",
+  "tools": [],
+  "top_p": 1.0,
+  "background": false,
+  "conversation": null,
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "previous_response_id": null,
+  "prompt": null,
+  "prompt_cache_key": null,
+  "reasoning": {
+    "effort": "medium",
+    "generate_summary": null,
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "text": {
+    "format": {
+      "type": "text"
+    },
+    "verbosity": "medium"
+  },
+  "top_logprobs": 0,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 27,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 370,
+    "output_tokens_details": {
+      "reasoning_tokens": 320
+    },
+    "total_tokens": 397
+  },
+  "user": null,
+  "billing": {
+    "payer": "openai"
+  },
+  "store": true
+}
