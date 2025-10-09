@@ -16,10 +16,10 @@ user_prompt_text = os.environ.get("USER_PROMPT")
 
 if not api_key:
     raise ValueError("GEMINI_API_KEY is not set in environment variables.")
-if not system_prompt_text:
-    raise ValueError("SYSTEM_PROMPT is not set in environment variables.")
-if not user_prompt_text:
-    raise ValueError("USER_PROMPT is not set in environment variables.")
+# if not system_prompt_text:
+#     raise ValueError("SYSTEM_PROMPT is not set in environment variables.")
+# if not user_prompt_text:
+#     raise ValueError("USER_PROMPT is not set in environment variables.")
 
 def generate():
 

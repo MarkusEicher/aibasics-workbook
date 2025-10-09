@@ -1,0 +1,13 @@
+{
+  "model": "llama3:8b",
+  "response": {
+    "content": "{\"Sentiment\": \"neu\"}",
+    "done": true,
+    "total_duration": 9935904759,
+    "load_duration": 9615438725,
+    "prompt_eval_duration": 177490935,
+    "eval_duration": 140876806
+  },
+  "system_prompt": "Your answer is always in JSON format. Only output the Sentiment in one word.",
+  "user_prompt": "Classify the text into nutral, negative or positive. \n\nText: I think the vacation is okay.\nSentiment: nutral \n\nText: I think the food was okay. \nSentiment:"
+}
