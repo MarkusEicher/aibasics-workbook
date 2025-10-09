@@ -9,9 +9,17 @@ from model_settings import print_model_settings, set_model_settings # Import the
 # Load the .env file
 load_dotenv()
 
+# Get environment variables
 api_key = os.environ.get("GEMINI_API_KEY")
+system_prompt_text = os.environ.get("SYSTEM_PROMPT")
+user_prompt_text = os.environ.get("USER_PROMPT")
+
 if not api_key:
     raise ValueError("GEMINI_API_KEY is not set in environment variables.")
+if not system_prompt_text:
+    raise ValueError("SYSTEM_PROMPT is not set in environment variables.")
+if not user_prompt_text:
+    raise ValueError("USER_PROMPT is not set in environment variables.")
 
 def generate():
 
@@ -22,7 +30,6 @@ def generate():
     set_model_settings(temperature=1, top_p=1)
     # print_model_settings()
 
-    system_prompt_text = "Your answer is always in JSON format."
     with genai.Client(api_key=api_key) as client:
         model = "gemini-2.5-flash-lite"
         contents = [
@@ -30,14 +37,7 @@ def generate():
             role="user",
             parts=[
                 types.Part.from_text(
-                text=(
-                    "Classify the sentiment of the following sentences as Positive or Negative:\n"
-                    "Output only the final sentiment as a single word.\n"
-                    "This is awesome! // Positive\n"
-                    "This is bad! // Negative\n"
-                    "Wow that movie was rad! // Positive\n"
-                    "What a horrible show! //"
-                ),
+                text=user_prompt_text,
                 ),
             ],
             ),
@@ -65,9 +65,6 @@ def generate():
             response_dict = response.__dict__
         else:
             response_dict = str(response)
-
-        # Get the user prompt
-        user_prompt_text = contents[0].parts[0].text
 
         # Add both system and user prompts to the output
         if isinstance(response_dict, dict):

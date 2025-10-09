@@ -7,16 +7,21 @@ from model_settings import print_openai_settings, set_openai_settings, get_opena
 # Load the .env file
 load_dotenv()
 
-# Get the OPENAI_API_KEY from the .env file
+# Get environment variables from the .env file
 api_key = os.getenv('OPENAI_API_KEY')
+system_prompt = os.getenv('SYSTEM_PROMPT')
+user_prompt = os.getenv('USER_PROMPT')
+instructions = os.getenv('INSTRUCTIONS')
+
+if not api_key:
+    raise ValueError("OPENAI_API_KEY is not set in environment variables.")
 
 # Initialize the OpenAI client with the API key
 client = OpenAI(api_key=api_key)
 
-print_openai_settings()
+# print_openai_settings()
 set_openai_settings(model="gpt-5-nano")
-print_openai_settings()
-
+# print_openai_settings()
 
 response = client.responses.create(
     model="gpt-5-nano",
@@ -26,19 +31,12 @@ response = client.responses.create(
             "content": [
                 {
                     "type": "input_text",
-                    "text": (
-                        "Classify the sentiment of the following sentences as Positive or Negative:\n"
-                        "Output only the final sentiment as a single word.\n"
-                        "This is awesome! // Positive\n"
-                        "This is bad! // Negative\n"
-                        "Wow that movie was rad! // Positive\n"
-                        "What a horrible show! //"
-                    )
+                    "text": user_prompt
                 }
             ]
         }
     ],
-    instructions="Your answer is always in JSON format.",
+    instructions=instructions,
     text={
         "format": {
             "type": "text"
@@ -58,16 +56,7 @@ response = client.responses.create(
 # Beautified JSON output
 print(json.dumps(response.model_dump(), indent=2))
 
-# Get the prompts from our request
-user_prompt = (
-    "Classify the sentiment of the following sentences as Positive or Negative:\n"
-    "Output only the final sentiment as a single word.\n"
-    "This is awesome! // Positive\n"
-    "This is bad! // Negative\n"
-    "Wow that movie was rad! // Positive\n"
-    "What a horrible show! //"
-)
-system_prompt = "Your answer is always in JSON format."
+# The prompts are now loaded from .env file at the start of the script
 
 # Create modified output dictionary
 output_dict = response.model_dump()
